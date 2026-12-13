@@ -56,9 +56,3 @@ mvn -q -pl shop-app exec:java              # запуск програми
 * **Навіщо модулі?** Інкапсуляція: реалізація сховища й фабрика потоків недоступні ззовні, зовнішні модулі бачать лише експортований API.
 * **Навіщо `requires transitive`?** Типи `Order`/`Product` та `OrderRepository` входять у публічний API, тож модулі-клієнти мають їх бачити автоматично.
 * **Що таке `requires static lombok`?** Lombok потрібен лише під час компіляції (генерує білдери й геттери), у рантаймі модуль не потрібен.
-
-## Якщо щось не збирається
-
-* **Помилка Lombok на новій JDK** (наприклад, `IllegalAccessError`/`NoSuchFieldError`): у кореневому `pom.xml` у `<lombok.version>` вкажіть ту саму версію, що й у попередніх практичних (project-2).
-* **`module not found: javafaker`**: у `shop-app/src/main/java/module-info.java` має бути `requires javafaker;` (ім'я автоматичного модуля = ім'я jar без версії). Якщо Maven/VS Code все ж не бачить модуль, можна видалити файл `shop-app/src/main/java/module-info.java` — застосунок запуститься на classpath, решта модулів не змінюється.
-* **VS Code не бачить модулі**: `Ctrl+Shift+P` → `Java: Clean Java Language Server Workspace` → Restart.
