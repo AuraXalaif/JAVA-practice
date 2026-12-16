@@ -21,7 +21,7 @@ public class Main {
         catalog.add(new Product(8, "Міський рюкзак", 1600.00, "Водонепроникний, місткість 20L", clothing));
 
         Cart cart = new Cart();
-        List<Order> orderHistory = new ArrayList<>(); // Хранилище истории заказов (Самостоятельная работа)
+        List<Order> orderHistory = new ArrayList<>(); // Історія замовлень (самостійна робота)
         Scanner scanner = new Scanner(System.in);
 
         while (true) {
@@ -43,7 +43,7 @@ public class Main {
             }
 
             int choice = scanner.nextInt();
-            scanner.nextLine(); // Очистка буфера
+            scanner.nextLine(); // Очищення буфера
 
             switch (choice) {
                 case 1:
@@ -53,7 +53,7 @@ public class Main {
                     }
                     break;
 
-                case 2: // Поиск (Самостоятельная работа)
+                case 2: // Пошук (самостійна робота)
                     System.out.print("Введіть текст для пошуку: ");
                     String query = scanner.nextLine().toLowerCase();
                     boolean found = false;
@@ -88,7 +88,7 @@ public class Main {
                     }
                     break;
 
-                case 4: // Удаление из корзины (Самостоятельная работа)
+                case 4: // Видалення з кошика (самостійна робота)
                     System.out.print("Введіть ID товару для видалення з кошика: ");
                     int removeId = scanner.nextInt();
                     if (cart.removeProductById(removeId)) {
@@ -115,7 +115,7 @@ public class Main {
                     }
                     break;
 
-                case 7: // История заказов (Самостоятельная работа)
+                case 7: // Історія замовлень (самостійна робота)
                     System.out.println("\n--- Історія замовлень ---");
                     if (orderHistory.isEmpty()) {
                         System.out.println("Історія замовлень порожня.");

@@ -1,11 +1,22 @@
+import lombok.Getter;
+import lombok.Setter;
+
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Замовлення.
+ * @Getter генерує гетери для всіх полів, @Setter — сетер лише для статусу
+ * (id, товари й сума після оформлення не змінюються).
+ */
+@Getter
 public class Order {
     private static int idCounter = 1;
-    private int id;
-    private List<Product> products;
-    private double totalPrice;
+
+    private final int id;
+    private final List<Product> products;
+    private final double totalPrice;
+    @Setter
     private String status;
 
     public Order(Cart cart) {
@@ -14,12 +25,6 @@ public class Order {
         this.totalPrice = cart.getTotalPrice();
         this.status = "Нове";
     }
-
-    public int getId() { return id; }
-    public List<Product> getProducts() { return products; }
-    public double getTotalPrice() { return totalPrice; }
-    public String getStatus() { return status; }
-    public void setStatus(String status) { this.status = status; }
 
     @Override
     public String toString() {

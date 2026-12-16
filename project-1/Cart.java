@@ -1,14 +1,18 @@
+import lombok.NoArgsConstructor;
+
 import java.util.ArrayList;
 import java.util.List;
 
+/** Кошик покупця. */
+@NoArgsConstructor
 public class Cart {
-    private List<Product> products = new ArrayList<>();
+    private final List<Product> products = new ArrayList<>();
 
     public void addProduct(Product product) {
         products.add(product);
     }
 
-    // Удаление первого найденного товара по ID (Самостоятельная работа)
+    /** Видаляє перший знайдений товар за ID (самостійна робота). */
     public boolean removeProductById(int id) {
         for (Product p : products) {
             if (p.getId() == id) {
@@ -19,6 +23,7 @@ public class Cart {
         return false;
     }
 
+    /** Повертає копію списку, щоб кошик не можна було змінити ззовні (гетер написано вручну). */
     public List<Product> getProducts() {
         return new ArrayList<>(products);
     }
@@ -42,7 +47,7 @@ public class Cart {
         }
         StringBuilder sb = new StringBuilder("Кошик містить:\n");
         for (Product p : products) {
-            sb.append(p.toString()).append("\n");
+            sb.append(p).append("\n");
         }
         sb.append(String.format("Загальна вартість: %.2f", getTotalPrice()));
         return sb.toString();
